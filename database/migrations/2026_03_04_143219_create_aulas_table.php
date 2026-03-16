@@ -11,12 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('aulas', function (Blueprint $table) {
-            $table->id();
-            $table->string('nombre',6);
-            $table->integer('capacidad',false,true);
-            $table->timestamps();
-        });
+Schema::create('aulas', function (Blueprint $table) {
+    $table->id();
+    $table->string('nombre');
+    $table->integer('capacidad');
+    $table->foreignId('edificio_id')->constrained()->onDelete('cascade');
+    $table->timestamps();
+});
     }
 
     /**
